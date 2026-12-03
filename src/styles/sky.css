@@ -1,0 +1,183 @@
+/* FLEE AI Dynamic Sky Background — Light: Cloudy Daytime Sky | Dark: Starry Night Sky */
+
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: background 0.8s ease;
+}
+
+/* DAYTIME CLOUDY SKY (Light Mode Default) */
+[data-theme="light"] .sky-backdrop {
+  background: linear-gradient(
+    180deg,
+    #3d9df6 0%,
+    #6bc0ff 34%,
+    #a8dcff 68%,
+    #e2f4ff 100%
+  );
+}
+
+/* Soft sunlight glow in daytime */
+[data-theme="light"] .sky-celestial {
+  position: absolute;
+  top: -80px;
+  right: 12%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 240, 0.92) 0%,
+    rgba(225, 248, 255, 0.55) 35%,
+    rgba(135, 206, 250, 0) 72%
+  );
+  filter: blur(8px);
+}
+
+/* Volumetric layered drifting daytime clouds */
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(18px);
+  will-change: transform;
+}
+
+[data-theme="light"] .cloud {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(244, 251, 255, 0.65) 55%,
+    rgba(255, 255, 255, 0) 78%
+  );
+}
+
+[data-theme="dark"] .cloud {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 86, 148, 0.34) 0%,
+    rgba(29, 45, 84, 0.18) 55%,
+    rgba(10, 16, 36, 0) 80%
+  );
+}
+
+.cloud-1 {
+  width: 560px;
+  height: 190px;
+  top: 8%;
+  left: -20%;
+  animation: driftCloud 68s linear infinite;
+}
+
+.cloud-2 {
+  width: 720px;
+  height: 240px;
+  top: 26%;
+  left: -30%;
+  animation: driftCloud 96s linear infinite;
+  animation-delay: -28s;
+}
+
+.cloud-3 {
+  width: 480px;
+  height: 170px;
+  top: 52%;
+  left: -25%;
+  animation: driftCloud 78s linear infinite;
+  animation-delay: -45s;
+}
+
+.cloud-4 {
+  width: 820px;
+  height: 260px;
+  bottom: -40px;
+  left: -20%;
+  animation: driftCloud 115s linear infinite;
+  animation-delay: -15s;
+}
+
+.cloud-5 {
+  width: 440px;
+  height: 150px;
+  top: 15%;
+  left: -15%;
+  animation: driftCloud 60s linear infinite;
+  animation-delay: -52s;
+}
+
+@keyframes driftCloud {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(155vw);
+  }
+}
+
+/* NIGHT SKY (Dark Mode) */
+[data-theme="dark"] .sky-backdrop {
+  background: linear-gradient(
+    180deg,
+    #030612 0%,
+    #08112a 38%,
+    #101d42 74%,
+    #172852 100%
+  );
+}
+
+/* Moon glow in dark mode */
+[data-theme="dark"] .sky-celestial {
+  position: absolute;
+  top: 6%;
+  right: 11%;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #f6fbff 0%,
+    #cde8ff 48%,
+    rgba(130, 195, 255, 0.28) 72%,
+    rgba(56, 110, 210, 0) 100%
+  );
+  box-shadow: 0 0 90px 28px rgba(135, 210, 255, 0.22);
+}
+
+/* Starfield (only visible in Dark Mode) */
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+[data-theme="dark"] .stars-layer {
+  opacity: 1;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(175, 232, 255, 0.85);
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
